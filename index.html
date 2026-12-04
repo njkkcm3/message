@@ -8,182 +8,384 @@
 
 <style>
 * { box-sizing: border-box; }
-:root { --ink:#59434c; --pink:#e9b8c9; --soft:#fff0f5; --rose:#c97896; }
+
+:root {
+  --ink: #59434c;
+  --pink: #e9b8c9;
+  --rose: #c97896;
+}
 
 body {
-  margin:0; min-height:100vh; display:grid; place-items:center; padding:24px;
-  background:radial-gradient(circle at 50% 15%, #fff 0, #fff8fb 48%, #f9eaf0 100%);
-  color:var(--ink); font-family:Georgia,"Times New Roman",serif;
-  overflow-x:hidden;
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: radial-gradient(circle at 50% 15%, #fff 0, #fff8fb 48%, #f9eaf0 100%);
+  color: var(--ink);
+  font-family: Georgia, "Times New Roman", serif;
+  overflow-x: hidden;
 }
 
-main { width:min(100%,480px); text-align:center; position:relative; padding:28px 20px 80px; }
-.heart { color:#d98ba5; font-size:28px; margin-bottom:20px; letter-spacing:8px; }
-h1 { font-size:clamp(27px,6vw,36px); font-weight:normal; line-height:1.25; margin:0 0 18px; }
-p { font-size:18px; line-height:1.65; margin:16px 0 28px; }
+main {
+  width: min(100%, 480px);
+  text-align: center;
+  position: relative;
+  padding: 28px 20px 90px;
+}
+
+.heart {
+  color: #d98ba5;
+  font-size: 28px;
+  margin-bottom: 20px;
+  letter-spacing: 8px;
+}
+
+h1 {
+  font-size: clamp(27px, 6vw, 36px);
+  font-weight: normal;
+  line-height: 1.25;
+  margin: 0 0 18px;
+}
+
+p {
+  font-size: 18px;
+  line-height: 1.65;
+  margin: 16px 0 28px;
+}
 
 button {
-  border:1px solid #e5c7d1; border-radius:5px; background:#fffafd;
-  color:var(--ink); padding:12px 25px; font:16px Georgia,serif;
-  cursor:pointer; transition:transform .18s ease,background .2s ease,font-size .18s ease,padding .18s ease;
-  box-shadow:0 5px 18px #a65f7b12;
+  border: 1px solid #e5c7d1;
+  border-radius: 5px;
+  background: #fffafd;
+  color: var(--ink);
+  padding: 12px 25px;
+  font: 16px Georgia, serif;
+  cursor: pointer;
+  transition: transform .18s ease, background .2s ease, font-size .18s ease, padding .18s ease;
+  box-shadow: 0 5px 18px #a65f7b12;
 }
 
-button:hover { background:#fbedf1; }
-.yes { background:#f4e2e9; border-color:#e8bdcc; }
-.choices { display:flex; justify-content:center; align-items:center; gap:18px; min-height:60px; position:relative; }
-#no { position:relative; z-index:2; white-space:nowrap; }
-.hidden { display:none !important; }
-.tiny { color:#a88e98; font-size:13px; margin-top:28px; }
+button:hover {
+  background: #fbedf1;
+}
+
+.yes {
+  background: #f4e2e9;
+  border-color: #e8bdcc;
+}
+
+.choices {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 18px;
+  min-height: 75px;
+  position: relative;
+}
+
+#no {
+  position: relative;
+  z-index: 2;
+  white-space: nowrap;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.tiny {
+  color: #a88e98;
+  font-size: 13px;
+  margin-top: 28px;
+}
 
 #warning {
-  min-height:28px; margin:12px 0 0; color:#bd6685; font-size:16px;
-  opacity:0; transform:translateY(5px); transition:opacity .2s,transform .2s;
+  min-height: 28px;
+  margin: 12px 0 0;
+  color: #bd6685;
+  font-size: 16px;
+  opacity: 0;
+  transform: translateY(5px);
+  transition: opacity .2s, transform .2s;
 }
-#warning.show { opacity:1; transform:translateY(0); }
-#last { animation:appear .7s ease both; }
+
+#warning.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+#last {
+  animation: appear .7s ease both;
+}
 
 .love-note {
-  text-align:left; background:#ffffffb8; border:1px solid #f0dce4;
-  border-radius:12px; padding:22px 20px; box-shadow:0 12px 35px #a65f7b12;
-  font-size:17px; line-height:1.8;
+  text-align: left;
+  background: #ffffffb8;
+  border: 1px solid #f0dce4;
+  border-radius: 12px;
+  padding: 22px 20px;
+  box-shadow: 0 12px 35px #a65f7b12;
+  font-size: 17px;
+  line-height: 1.8;
 }
-.love-note p { font-size:17px; margin:0 0 15px; }
-.big-hearts { font-size:23px; line-height:1.8; color:#d783a1; letter-spacing:5px; margin-top:18px; }
+
+.love-note p {
+  font-size: 17px;
+  margin: 0 0 15px;
+}
+
+.big-hearts {
+  font-size: 23px;
+  line-height: 1.8;
+  color: #d783a1;
+  letter-spacing: 5px;
+  margin-top: 18px;
+}
 
 #musicButton {
-  position:fixed; bottom:18px; left:50%; transform:translateX(-50%);
-  font-size:14px; padding:9px 16px; background:#fffafcdd; z-index:5;
+  position: fixed;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 14px;
+  padding: 9px 16px;
+  background: #fffafcdd;
+  z-index: 5;
+}
+
+#musicStatus {
+  position: fixed;
+  bottom: 58px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 12px;
+  color: #a88e98;
 }
 
 .floating-heart {
-  position:fixed; bottom:-30px; pointer-events:none; z-index:10;
-  color:#e49ab3; animation:floatUp 4.5s ease-in forwards;
+  position: fixed;
+  bottom: -30px;
+  pointer-events: none;
+  z-index: 10;
+  color: #e49ab3;
+  animation: floatUp 4.5s ease-in forwards;
 }
 
 @keyframes appear {
-  from {opacity:0; transform:translateY(12px)}
-  to {opacity:1; transform:translateY(0)}
-}
-@keyframes floatUp {
-  to {transform:translateY(-110vh) rotate(25deg); opacity:0;}
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-@media (max-width:420px) {
-  main { padding-left:8px; padding-right:8px; }
-  .love-note { padding:18px 15px; }
-  .choices { gap:12px; }
+@keyframes floatUp {
+  to {
+    transform: translateY(-110vh) rotate(25deg);
+    opacity: 0;
+  }
+}
+
+@media (max-width: 420px) {
+  main {
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+
+  .love-note {
+    padding: 18px 15px;
+  }
+
+  .choices {
+    gap: 12px;
+  }
 }
 </style>
 </head>
 
 <body>
+
 <main>
 
-<section id="first">
-  <div class="heart">♡ ♡ ♡</div>
-  <h1>У вас 1 новое сообщение</h1>
-  <p class="tiny">от одного человека, который очень тебя любит</p>
-  <button id="open">Открыть ♡</button>
-</section>
+  <section id="first">
+    <div class="heart">♡ ♡ ♡</div>
 
-<section id="question" class="hidden">
-  <div class="heart">♡ ♡ ♡</div>
-  <h1>Денис, мой маленький дурачок…</h1>
-  <p>Ты согласен провести со мной время и сыграть в Roblox в игру твоего выбора? ♡</p>
+    <h1>У вас 1 новое сообщение</h1>
 
-  <div class="choices" id="choices">
-    <button class="yes" id="yes">ДА ♡</button>
-    <button id="no">НЕТ</button>
-  </div>
+    <p>Хочешь прочитать сообщение?</p>
 
-  <div id="warning" role="status" aria-live="polite">
-    Сейчас ноги оторву.
-  </div>
+    <div class="choices">
+      <button class="yes" id="open">Да, хочу ♡</button>
+      <button id="no">Нет</button>
+    </div>
 
-  <p class="tiny">Подумай хорошенько, принц капризный…</p>
-</section>
+    <div id="warning" role="status" aria-live="polite">
+      Сейчас ноги оторву.
+    </div>
 
-<section id="last" class="hidden">
-  <div class="heart">♡ ♡ ♡</div>
-  <h1>ДЕНИИИСССС!!!</h1>
-
-  <div class="love-note">
-    <p>Я тебя очень-очень сильно люблю, ценю и обожаю. Даже не представляешь насколько. ♡</p>
-
-    <p>Ты единственный парень, ( Будущий муж ) с которым мне хочется провести все свои дни </p>
-
-    <p>Я люблю тебя даже тогда, когда ты ведёшь себя как маленький идиот, капризничаешь или начинаешь свои фирменные драматичные выступления. Хотя иногда с тобой, конечно, отдельная работа. Но ты мой любимый принц капризный, и я бы ни на кого тебя не променял. ♡</p>
-
-    <p>Спасибо тебе за твои сообщения, за наши разговоры, за наши игры, за смешные моменты и за то, что ты просто есть в моей жизни. Мне так нравится узнавать тебя всё больше, слушать тебя, делиться с тобой своими днями и знать, что где-то там есть именно ты.</p>
-
-    <p>И я никогда не забуду, как ты поддержал меня когда были экзамены или в другие моменты. Это правда очень много для меня значило. Спасибо, что был рядом, даже на расстоянии. Я очень это ценю.</p>
-
-    <p>Мне не нужно, чтобы каждый день был идеальным или чтобы мы постоянно придумывали что-то особенное. Мне достаточно наших обычных разговоров, твоего внимания, наших глупых шуток и времени, которое мы проводим вместе.</p>
-
-    <p>Я хочу ещё очень много раз говорить тебе, как сильно тебя люблю. Иногда спорить из-за ерунды, мириться .</p>
-
-    <p>Ты очень дорог мне, Денис. Пожалуйста, никогда не забывай об этом. Спасибо тебе за всё-всё-всё. Я тебя обожаю, мой малыш. ♡</p>
-
-    <p style="text-align:center; margin-bottom:0;">
-      <strong>Твой мужчина Навсегда с кучей любви. ♡</strong>
+    <p class="tiny">
+      От одного человека, который очень тебя любит
     </p>
-  </div>
+  </section>
 
-  <div class="big-hearts" aria-hidden="true">
-    ♡ ♥ ♡ ♥ ♡<br>
-    ♥ ♡ ♥ ♡ ♥<br>
-    ♡ ♥ ♡ ♥ ♡
-  </div>
-</section>
+
+  <section id="last" class="hidden">
+
+    <div class="heart">♡ ♡ ♡</div>
+
+    <h1>ДЕНИИИСССС!!!</h1>
+
+    <div class="love-note">
+
+      <p>
+        Я тебя очень-очень сильно люблю, ценю и обожаю.
+        Даже не представляешь насколько. ♡
+      </p>
+
+      <p>
+        Ты единственный парень (будущий муж), с которым
+        мне хочется провести все свои дни.
+      </p>
+
+      <p>
+        Я люблю тебя даже тогда, когда ты ведёшь себя как
+        маленький идиот, капризничаешь или начинаешь свои
+        фирменные драматичные выступления. Хотя иногда с
+        тобой, конечно, отдельная работа. Но ты мой любимый
+        принц капризный, и я бы ни на кого тебя не променял. ♡
+      </p>
+
+      <p>
+        Спасибо тебе за твои сообщения, за наши разговоры,
+        за наши игры, за смешные моменты и за то, что ты
+        просто есть в моей жизни. Мне так нравится узнавать
+        тебя всё больше, слушать тебя, делиться с тобой
+        своими днями и знать, что где-то там есть именно ты.
+      </p>
+
+      <p>
+        И я никогда не забуду, как ты поддержал меня,
+        когда были экзамены или в другие моменты. Это правда
+        очень много для меня значило. Спасибо, что был рядом,
+        даже на расстоянии. Я очень это ценю.
+      </p>
+
+      <p>
+        Мне не нужно, чтобы каждый день был идеальным или
+        чтобы мы постоянно придумывали что-то особенное.
+        Мне достаточно наших обычных разговоров, твоего
+        внимания, наших глупых шуток и времени, которое
+        мы проводим вместе.
+      </p>
+
+      <p>
+        Я хочу ещё очень много раз говорить тебе, как сильно
+        тебя люблю. Иногда спорить из-за ерунды, мириться.
+      </p>
+
+      <p>
+        Ты очень дорог мне, Денис. Пожалуйста, никогда не
+        забывай об этом. Спасибо тебе за всё-всё-всё.
+        Я тебя обожаю, мой малыш. ♡
+      </p>
+
+      <p style="text-align:center; margin-bottom:0">
+        <strong>Твой мужчина. Навсегда с кучей любви. ♡</strong>
+      </p>
+
+    </div>
+
+    <div class="big-hearts" aria-hidden="true">
+      ♡ ♥ ♡ ♥ ♡<br>
+      ♥ ♡ ♥ ♡ ♥<br>
+      ♡ ♥ ♡ ♥ ♡
+    </div>
+
+  </section>
 
 </main>
 
-<button id="musicButton" class="hidden" aria-label="Пауза или продолжить музыку">
+
+<button id="musicButton">
   ♪ Включить музыку
 </button>
+
+<div id="musicStatus" aria-live="polite"></div>
 
 <audio id="song" preload="auto" loop>
   <source src="Lana_Del_Ray_-_Say_Yes_to_Heaven_Revuzes_remix_(mp3.pm)(2).mp3" type="audio/mpeg">
 </audio>
 
+
 <script>
 const first = document.getElementById('first');
-const question = document.getElementById('question');
 const last = document.getElementById('last');
 const no = document.getElementById('no');
 const warning = document.getElementById('warning');
 const song = document.getElementById('song');
 const musicButton = document.getElementById('musicButton');
+const musicStatus = document.getElementById('musicStatus');
 
 let noAttempts = 0;
 
+
 function updateMusicLabel() {
-  musicButton.textContent = song.paused ? '♪ Включить музыку' : 'Ⅱ Пауза';
+  musicButton.textContent = song.paused
+    ? '♪ Включить музыку'
+    : 'Ⅱ Пауза';
 }
+
+
+async function startMusic() {
+  try {
+    await song.play();
+    musicStatus.textContent = '';
+  } catch (error) {
+    musicStatus.textContent =
+      'Нажми «Включить музыку», если она не запустилась.';
+  }
+
+  updateMusicLabel();
+}
+
 
 musicButton.addEventListener('click', async () => {
   if (song.paused) {
-    try { await song.play(); } catch (e) { updateMusicLabel(); }
+    await startMusic();
   } else {
     song.pause();
   }
+
   updateMusicLabel();
 });
+
 
 song.addEventListener('play', updateMusicLabel);
 song.addEventListener('pause', updateMusicLabel);
 
-document.getElementById('open').addEventListener('click', async () => {
-  first.classList.add('hidden');
-  question.classList.remove('hidden');
-  musicButton.classList.remove('hidden');
-
-  try { await song.play(); } catch (e) { updateMusicLabel(); }
+song.addEventListener('error', () => {
+  musicStatus.textContent =
+    'Не удалось найти MP3. Проверь имя аудиофайла.';
 });
+
+
+document.getElementById('open').addEventListener('click', () => {
+  first.classList.add('hidden');
+  last.classList.remove('hidden');
+
+  burstHearts();
+  startMusic();
+});
+
 
 function dodgeNoButton() {
   noAttempts++;
+
   warning.classList.add('show');
 
   warning.textContent = noAttempts > 2
@@ -196,6 +398,7 @@ function dodgeNoButton() {
     `translate(${Math.random() * 180 - 90}px, ${Math.random() * 100 - 50}px) scale(${scale})`;
 
   no.style.fontSize = `${Math.max(9, 16 - noAttempts)}px`;
+
   no.style.padding =
     `${Math.max(4, 12 - noAttempts)}px ${Math.max(8, 25 - noAttempts * 2)}px`;
 
@@ -206,23 +409,19 @@ function dodgeNoButton() {
   }
 }
 
+
 no.addEventListener('pointerenter', dodgeNoButton);
 
-no.addEventListener('pointerdown', (e) => {
-  e.preventDefault();
+no.addEventListener('pointerdown', (event) => {
+  event.preventDefault();
   dodgeNoButton();
 });
 
-no.addEventListener('click', (e) => {
-  e.preventDefault();
+no.addEventListener('click', (event) => {
+  event.preventDefault();
   dodgeNoButton();
 });
 
-document.getElementById('yes').addEventListener('click', () => {
-  question.classList.add('hidden');
-  last.classList.remove('hidden');
-  burstHearts();
-});
 
 function burstHearts() {
   const symbols = ['♡', '♥', '💗', '💕'];
@@ -231,15 +430,20 @@ function burstHearts() {
     const heart = document.createElement('span');
 
     heart.className = 'floating-heart';
-    heart.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+
+    heart.textContent =
+      symbols[Math.floor(Math.random() * symbols.length)];
+
     heart.style.left = `${Math.random() * 100}vw`;
     heart.style.fontSize = `${14 + Math.random() * 20}px`;
     heart.style.animationDuration = `${3 + Math.random() * 3}s`;
 
     document.body.appendChild(heart);
+
     setTimeout(() => heart.remove(), 6500);
   }
 }
 </script>
+
 </body>
 </html>
